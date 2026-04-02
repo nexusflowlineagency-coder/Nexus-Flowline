@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Flowline | Facebook Ads for Cosmetic Clinics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: #222222;
+    --gray: #888888;
+    --light-gray: #cccccc;
+    --white: #f5f5f5;
+    --accent: #c0c0c0;
+    --accent-bright: #e8e8e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(0px);
+  }
+
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--gray); }
+
+  nav a.cta-nav {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  nav a.cta-nav:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,180,180,0.06) 0%, transparent 70%);
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+  }
+
+  .hero-sub {
+    margin-top: 40px;
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 500px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-actions {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    padding: 16px 36px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-bottom-color: var(--gray); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    display: flex;
+    gap: 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .stat-item { text-align: right; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 60px;
+  }
+
+  /* PROBLEM */
+  .problem { background: var(--dark); border-top: 1px solid var(--border); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .problem-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .problem-text p strong { color: var(--light-gray); font-weight: 500; }
+
+  .problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .problem-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .problem-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--border);
+    min-width: 32px;
+    margin-top: 2px;
+  }
+
+  .problem-item h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--light-gray);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .problem-item p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* SOLUTION */
+  .solution { background: var(--black); }
+
+  .solution-intro {
+    max-width: 700px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--gray);
+    margin-bottom: 80px;
+  }
+
+  .solution-intro strong { color: var(--white); font-weight: 500; }
+
+  .solution-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .step {
+    background: var(--black);
+    padding: 48px 40px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .step:hover { background: var(--card); }
+
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 18px;
+  }
+
+  .step h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* SERVICES */
+  .services { background: var(--dark); border-top: 1px solid var(--border); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--dark);
+    padding: 48px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--white);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover { background: var(--card); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about { background: var(--black); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 400px;
+  }
+
+  .about-box {
+    position: absolute;
+    border: 1px solid var(--border);
+  }
+
+  .about-box-1 {
+    inset: 0;
+    background: var(--card);
+  }
+
+  .about-box-2 {
+    width: 60%;
+    height: 60%;
+    bottom: -30px;
+    right: -30px;
+    background: var(--dark);
+    border-color: var(--border);
+  }
+
+  .about-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+    z-index: 2;
+  }
+
+  .about-agency-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .about-agency-sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 10px;
+  }
+
+  .about-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .about-location {
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .about-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .about-content p strong { color: var(--light-gray); font-weight: 500; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--white);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'NEXUS';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(0,0,0,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: 20px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cta-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    color: var(--black);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 17px;
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .btn-dark {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    padding: 18px 48px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-dark:hover { background: #222; transform: translateY(-2px); }
+
+  .cta-email {
+    display: block;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .logo { font-size: 18px; }
+
+  footer p {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 16px 30px; }
+    section { padding: 80px 30px; }
+    .hero { padding: 100px 30px 80px; }
+    .hero-stats { position: static; margin-top: 60px; flex-direction: row; gap: 40px; }
+    .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+    .solution-steps { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-visual { height: 280px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-section { padding: 80px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo"><img src="NFA_PIC.png" alt="Nexus Flowline Agency" style="height:40px; vertical-align:middle;"></a>
+  <a href="#contact" class="cta-nav">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+
+  <p class="hero-tag">Facebook Ads Agency — Cosmetic Clinics</p>
+  <h1>WE FILL YOUR <span>CLINIC</span> WITH BOOKINGS</h1>
+  <p class="hero-sub">Nexus Flowline runs high-converting Facebook & Instagram ads that bring cosmetic clinics a steady flow of qualified leads and new patient bookings — every single month.</p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get More Bookings</a>
+    <a href="#services" class="btn-ghost">See What We Do</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">3X</div>
+      <div class="stat-label">Average ROI</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Leads Per Month</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Clinic Focused</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-grid">
+    <div class="problem-text">
+      <div class="section-tag reveal">The Problem</div>
+      <h2 class="section-title reveal">YOUR CLINIC DESERVES A FULL SCHEDULE</h2>
+      <p class="reveal">Most cosmetic clinics offer <strong>world-class treatments</strong> — but their marketing doesn't reflect that. They're either invisible online or wasting money on ads that don't convert.</p>
+      <p class="reveal">The result? Empty appointment slots. Inconsistent revenue. And a reliance on word-of-mouth that can't scale.</p>
+    </div>
+    <div class="problem-list">
+      <div class="problem-item reveal">
+        <span class="problem-num">01</span>
+        <div>
+          <h4>Ads That Don't Convert</h4>
+          <p>Generic campaigns that get clicks but no bookings — money spent with nothing to show for it.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <span class="problem-num">02</span>
+        <div>
+          <h4>No System for New Patients</h4>
+          <p>Without a reliable lead generation system, growth depends on luck — not strategy.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <span class="problem-num">03</span>
+        <div>
+          <h4>Wrong Audience Targeting</h4>
+          <p>Showing ads to people who will never book. Wasted spend on the wrong demographic.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <span class="problem-num">04</span>
+        <div>
+          <h4>No Time to Figure It Out</h4>
+          <p>You're running a clinic — not a marketing agency. You shouldn't have to do both.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="section-tag reveal">How We Fix It</div>
+  <h2 class="section-title reveal">THE NEXUS FLOWLINE SYSTEM</h2>
+  <p class="solution-intro reveal">We build and manage a <strong>complete Facebook & Instagram ads system</strong> tailored specifically for your cosmetic clinic — from targeting the right patients to turning clicks into confirmed bookings.</p>
+
+  <div class="solution-steps">
+    <div class="step reveal">
+      <div class="step-icon">🎯</div>
+      <h3>PRECISION TARGETING</h3>
+      <p>We identify and target your ideal patients — women aged 25–55 in your local area who are actively interested in cosmetic treatments and have the budget to book.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">✦</div>
+      <h3>COMPELLING CREATIVES</h3>
+      <p>We craft ad visuals and copy that speak directly to your patients' desires — building trust and urgency that drives them to take action and enquire.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">📈</div>
+      <h3>OPTIMISE & SCALE</h3>
+      <p>We monitor performance daily, cut what's not working, and double down on what is — continuously improving your cost per lead and return on ad spend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag reveal">What's Included</div>
+  <h2 class="section-title reveal">OUR SERVICES</h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <h3>Facebook & Instagram Ad Management</h3>
+      <p>Full setup, launch and ongoing management of your ad campaigns. We handle everything inside Meta Ads Manager so you don't have to touch a thing.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <h3>Ad Creative & Copywriting</h3>
+      <p>Eye-catching visuals and persuasive ad copy designed specifically for cosmetic clinic audiences — crafted to stop the scroll and drive enquiries.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <h3>Lead Generation Setup</h3>
+      <p>We build and optimise lead capture systems — whether that's Facebook Lead Forms or landing pages — to turn ad traffic into real patient enquiries.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">04</div>
+      <h3>Monthly Reporting & Strategy</h3>
+      <p>Clear, simple reports every month showing exactly what's working, how many leads you received, and what we're doing next to improve results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box about-box-1">
+        <div class="about-inner">
+          <div class="about-agency-name">NEXUS<br>FLOWLINE</div>
+          <div class="about-agency-sub">Social Media Marketing Agency</div>
+          <div class="about-divider"></div>
+          <div class="about-location">📍 Johannesburg, South Africa · Serving USA</div>
+        </div>
+      </div>
+      <div class="about-box about-box-2"></div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag reveal">About Us</div>
+      <h2 class="section-title reveal">BUILT FOR ONE NICHE. YOURS.</h2>
+      <p class="reveal">Nexus Flowline is a <strong>specialist Facebook ads agency</strong> focused exclusively on cosmetic clinics in the USA. We don't work with everyone — we go deep on one industry so our clients get better results than any generalist agency can offer.</p>
+      <p class="reveal">We understand the cosmetic industry, your patients, and what it takes to get them through your door. <strong>Our only goal is to fill your appointment book.</strong></p>
+      <p class="reveal">No long-term contracts. No fluff. Just a focused team dedicated to growing your clinic with paid social media advertising that actually works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="cta-tag">Ready to Grow?</p>
+  <h2>LET'S FILL YOUR<br>SCHEDULE</h2>
+  <p>Book a free 30-minute discovery call. We'll look at your clinic, your goals, and show you exactly how we'd get you more bookings with Facebook ads.</p>
+  <a href="mailto:nexusflowagency@gmail.com" class="btn-dark">Book Your Free Call</a>
+  <span class="cta-email">or email us at nexusflowagency@gmail.com</span>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#"><img src="NFA_PIC.png" alt="Nexus Flowline Agency" style="height:36px; vertical-align:middle;"></a>
+  <p>© 2025 Nexus Flowline Agency. All rights reserved.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((
